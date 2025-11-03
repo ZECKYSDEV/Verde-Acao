@@ -1,0 +1,239 @@
+/* --- Configurações Gerais --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Paleta de Cores (baseada na imagem) */
+    --cor-primaria-escura: #5cb85c; /* Verde escuro do cabeçalho */
+    --cor-primaria-media: #5cb85c; /* Verde dos botões */
+    --cor-fundo-claro: #f4f9f4;    /* Verde bem claro do fundo */
+    --cor-texto: #333;
+    --cor-branco: #ffffff;
+}
+
+body {
+    font-family: 'Roboto', sans-serif; /* <-- MUDE AQUI */
+    background-color: var(--cor-fundo-claro);
+    color: var(--cor-texto);
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* --- 1. Cabeçalho --- */
+header {
+    background-color: var(--cor-primaria-escura);
+    color: var(--cor-branco);
+    padding: 1rem 0;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header .logo {
+    font-family: 'Sansita Swashed', cursive; /* <-- MUDANÇA OPCIONAL */
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+}
+
+header nav ul li {
+    margin-left: 1.5rem;
+}
+
+header nav ul li a {
+    color: var(--cor-branco);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+/* --- 2. Seção Principal (Hero) --- */
+.hero {
+    /* !!! IMPORTANTE: Substitua 'hero-background.jpg' pelo caminho da sua imagem da floresta !!! */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.0), rgba(0, 0, 0, 0.0)), url('Imagens/background.png');
+    background-size: cover;
+    background-position: center;
+    height: 60vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--cor-branco);
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero-content h2 {
+    font-family: 'Sansita Swashed', cursive; /* <-- JÁ DEVE ESTAR ASSIM */
+    font-weight: 700;
+    font-size: 50px;
+    line-height: 100%;
+    letter-spacing: 0;
+    margin-bottom: 1rem;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+
+/* --- Botões --- */
+.btn-primary {
+    background-color: var(--cor-primaria-media);
+    color: var(--cor-branco);
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 50px; /* Arredondado */
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #4a9a6a; /* Tom mais escuro ao passar o mouse */
+}
+
+.btn-secondary {
+    background-color: var(--cor-primaria-media);
+    color: var(--cor-branco);
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    display: inline-block;
+    margin-top: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background-color: #4a9a6a;
+}
+
+
+/* --- 3. Seção de Atividades (Cards) --- */
+.atividades {
+    padding: 4rem 0;
+}
+
+.cards-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.card {
+    background-color: var(--cor-branco);
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden; /* Garante que a imagem se ajuste ao border-radius */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    text-align: center;
+    flex-basis: 23%; /* Divide em 4 colunas */
+    padding-bottom: 1.5rem;
+}
+
+.card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+
+.card h3 {
+    font-size: 1.3rem;
+    margin: 1rem 0 0.5rem 0;
+}
+
+.card p {
+    font-size: 0.9rem;
+    padding: 0 1rem;
+}
+
+/* --- 4. Seção de Cadastro (Formulário) --- */
+.formulario {
+    padding: 4rem 0;
+    text-align: center;
+}
+
+.formulario h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.formulario p {
+    font-size: 1.1rem;
+    max-width: 700px;
+    margin: 0 auto 2rem auto;
+}
+
+form {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+}
+
+form button {
+    display: block;
+    width: 100%;
+    margin-top: 1.5rem;
+}
+
+/* --- Responsividade (para Celulares) --- */
+@media (max-width: 768px) {
+    header .container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .hero-content h2 {
+        font-size: 2.2rem;
+    }
+    
+    .cards-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card {
+        flex-basis: 100%;
+        max-width: 350px;
+    }
+}
